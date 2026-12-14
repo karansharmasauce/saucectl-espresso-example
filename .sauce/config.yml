@@ -1,7 +1,7 @@
 apiVersion: v1alpha
 kind: espresso
 sauce:
-  region: asia-south-2
+  region: us-west-1
   # Controls how many suites are executed at the same time (sauce test env only).
   concurrency: 10
   metadata:
@@ -13,28 +13,14 @@ espresso:
   app: ./apps/mda-1.0.10-12.apk
   testApp: ./apps/mda-androidTest-1.0.10-12.apk
 suites:
-  - name: "Demo app on real Android devices"
-    appSettings:
-      instrumentation:
-        networkCapture: true
-        vitals: true
-    devices:
-      - name: "Samsung Galaxy S2[2-6].*"
-        platformVersion: "16"
-      - name: "Samsung Galaxy S2[2-6].*"
-        platformVersion: "16"
-      - name: "Samsung Galaxy S2[2-6].*"
-        platformVersion: "15"
-      - name: "Samsung Galaxy S2[2-6].*"
-        platformVersion: "15"
-  - name: "Checkout flow on latest Android"
-    appSettings:
-      instrumentation:
-        networkCapture: true
-        vitals: true
-    devices:
-      - name: "Google Pixel 10.*"
-        platformVersion: "17"
+  - name: "Demo app on Android emulators"
+    emulators:
+      - name: "Android GoogleApi Emulator"
+        orientation: portrait
+        platformVersions:
+          - "16.0"
+          - "15.0"
+          - "14.0"
 artifacts:
   download:
     when: always
